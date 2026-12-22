@@ -1,0 +1,107 @@
+{
+    "query": "display stand",
+    "error": "",
+    "modelStatus": "CLIP + QWEN READY",
+    "active": true,
+    "llmUsed": true,
+    "threshold": 0.23000000417232513,
+    "low": 0.18000000715255737,
+    "high": 0.2800000011920929,
+    "matched": 17,
+    "embedded": 34,
+    "terms": [
+        "exhibition stand",
+        "display stand"
+    ],
+    "prompts": [
+        "a photo of a exhibition stand",
+        "a photo of a display stand",
+        "a photo of an exhibition stand"
+    ],
+    "hits": [
+        {
+            "instanceId": 457,
+            "gtLabel": "stand / display",
+            "cosine": 0.27033093571662903,
+            "display": 0.9033093452453613,
+            "matched": true
+        },
+        {
+            "instanceId": 316,
+            "gtLabel": "table",
+            "cosine": 0.25964826345443726,
+            "display": 0.7964826226234436,
+            "matched": true
+        },
+        {
+            "instanceId": 228,
+            "gtLabel": "stand / display",
+            "cosine": 0.2558101713657379,
+            "display": 0.7581017017364502,
+            "matched": true
+        },
+        {
+            "instanceId": 279,
+            "gtLabel": "stand / display",
+            "cosine": 0.24623654782772064,
+            "display": 0.6623654365539551,
+            "matched": true
+        },
+        {
+            "instanceId": 309,
+            "gtLabel": "table",
+            "cosine": 0.2452116459608078,
+            "display": 0.6521164178848267,
+            "matched": true
+        },
+        {
+            "instanceId": 229,
+            "gtLabel": "table",
+            "cosine": 0.24476434290409088,
+            "display": 0.6476433873176575,
+            "matched": true
+        },
+        {
+            "instanceId": 311,
+            "gtLabel": "table",
+            "cosine": 0.24279089272022247,
+            "display": 0.6279088854789734,
+            "matched": true
+        },
+        {
+            "instanceId": 310,
+            "gtLabel": "table",
+            "cosine": 0.24045000970363617,
+            "display": 0.6045000553131104,
+            "matched": true
+        },
+        {
+            "instanceId": 321,
+            "gtLabel": "table",
+            "cosine": 0.23980480432510376,
+            "display": 0.5980480313301086,
+            "matched": true
+        },
+        {
+            "instanceId": 581,
+            "gtLabel": "sofa",
+            "cosine": 0.23882395029067993,
+            "display": 0.5882394909858704,
+            "matched": true
+        },
+        {
+            "instanceId": 285,
+            "gtLabel": "table",
+            "cosine": 0.23823665082454681,
+            "display": 0.5823664665222168,
+            "matched": true
+        },
+        {
+            "instanceId": 323,
+            "gtLabel": "chair",
+            "cosine": 0.23821979761123657,
+            "display": 0.5821979641914368,
+            "matched": true
+        }
+    ]
+}

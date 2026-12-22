@@ -1,0 +1,1 @@
+PASS exploration=Blocked frames=625 voxels=25049 objects=34 embedded=34 matched=17 query="display stand" timeScale=1

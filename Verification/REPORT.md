@@ -2,6 +2,8 @@
 
 All images below are real 1440×900 Player window captures with the HUD, written by the in-app acceptance routine (not mock-ups or stitched previews).
 
+This directory is the **local-only full evidence archive** (ignored by `.gitignore` except for this index). Portable copies of the key screenshots, result summaries and two JSON extracts are kept in [`report/`](../report/README.md).
+
 | Folder | What it proves |
 |---|---|
 | `final/` | Primary final run: online map + frontier exploration + CLIP/Qwen query flow. `result.txt`: `PASS exploration=Blocked frames=625 voxels=25049 objects=34 embedded=34 matched=17 query="display stand" timeScale=1`. At ×4 speed the robot mapped 166.5 m² of observed free space, 34 nodes all embedded, then stopped safely after three low-progress checks. Query Top-1: 椅子 → #323 chair (0.285), table → #316 table (0.271), display stand → #457 stand/display (0.270). |
@@ -33,4 +35,4 @@ $out = 'E:\Projects\校内实训\PavilionLab\Verification\rerun'
 
 The `-pavilionAuto` mode accepts either `COMPLETE` or `BLOCKED` as a finished exploration (`result.txt` records which); the latter is the intended safe stop after repeated low progress. Normal startup never auto-drives.
 
-See the project [report.md](../report.md) §5 for architecture, model setup, thresholds, F9 appendix and limitations.
+See the project [report/report.md](../report/report.md) §5 for architecture, model setup, thresholds, F9 appendix and limitations.

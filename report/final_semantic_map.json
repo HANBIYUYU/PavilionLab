@@ -1,0 +1,700 @@
+{
+    "schemaVersion": 2,
+    "source": "online_rgbd_only_map_with_optional_clip_retrieval",
+    "sensing": "simulation RGB-D, camera pose and instance masks; all map and query inputs are observed frames",
+    "simulatorFrames": 625,
+    "voxelSizeMetres": 0.10000000149011612,
+    "occupancyCellSizeMetres": 0.25,
+    "scopeMinX": 40.5,
+    "scopeMaxX": 60.5,
+    "scopeMinZ": -8.5,
+    "scopeMaxZ": 10.5,
+    "gridColumns": 80,
+    "gridRows": 76,
+    "observedFreeAreaSquareMetres": 166.5,
+    "occupiedCells": 384,
+    "voxels": 25049,
+    "occupancyEncoding": "row-major z then x; 0 unknown, 1 free, 2 occupied; occupancy.u8",
+    "objects": [
+        {
+            "instanceId": 566,
+            "semanticClass": "Display",
+            "groundTruthLabel": "stand / display",
+            "observations": 467,
+            "totalVisiblePixels": 1761462,
+            "observedMin": {
+                "x": 49.83967971801758,
+                "y": 0.40200114250183105,
+                "z": 4.329345226287842
+            },
+            "observedMax": {
+                "x": 54.5870475769043,
+                "y": 3.2064483165740967,
+                "z": 6.428048133850098
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.23733611404895782,
+            "matched": true
+        },
+        {
+            "instanceId": 311,
+            "semanticClass": "Table",
+            "groundTruthLabel": "table",
+            "observations": 371,
+            "totalVisiblePixels": 1531157,
+            "observedMin": {
+                "x": 49.328433990478516,
+                "y": 0.43971139192581177,
+                "z": -1.3364208936691284
+            },
+            "observedMax": {
+                "x": 49.82947540283203,
+                "y": 1.4401661157608032,
+                "z": -0.8351281881332397
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.24279089272022247,
+            "matched": true
+        },
+        {
+            "instanceId": 364,
+            "semanticClass": "Display",
+            "groundTruthLabel": "stand / display",
+            "observations": 464,
+            "totalVisiblePixels": 879086,
+            "observedMin": {
+                "x": 51.66425323486328,
+                "y": 0.39990437030792236,
+                "z": -5.000757217407227
+            },
+            "observedMax": {
+                "x": 54.38775634765625,
+                "y": 3.999999523162842,
+                "z": -4.999244689941406
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.22934949398040771,
+            "matched": false
+        },
+        {
+            "instanceId": 279,
+            "semanticClass": "Display",
+            "groundTruthLabel": "stand / display",
+            "observations": 545,
+            "totalVisiblePixels": 1877003,
+            "observedMin": {
+                "x": 58.24937057495117,
+                "y": 0.39987435936927795,
+                "z": 2.7694387435913086
+            },
+            "observedMax": {
+                "x": 61.69999313354492,
+                "y": 4.0,
+                "z": 11.38735580444336
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.24623654782772064,
+            "matched": true
+        },
+        {
+            "instanceId": 319,
+            "semanticClass": "Display",
+            "groundTruthLabel": "stand / display",
+            "observations": 537,
+            "totalVisiblePixels": 1723637,
+            "observedMin": {
+                "x": 54.079498291015625,
+                "y": 0.399797260761261,
+                "z": -4.807905197143555
+            },
+            "observedMax": {
+                "x": 58.08028030395508,
+                "y": 3.9999966621398926,
+                "z": -0.8066090941429138
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.21385790407657623,
+            "matched": false
+        },
+        {
+            "instanceId": 306,
+            "semanticClass": "Display",
+            "groundTruthLabel": "stand / display",
+            "observations": 448,
+            "totalVisiblePixels": 1440189,
+            "observedMin": {
+                "x": 48.09623718261719,
+                "y": 0.3997599184513092,
+                "z": -4.623021125793457
+            },
+            "observedMax": {
+                "x": 51.05039978027344,
+                "y": 3.9998230934143066,
+                "z": -0.7292861342430115
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.2316073477268219,
+            "matched": true
+        },
+        {
+            "instanceId": 571,
+            "semanticClass": "Exhibit",
+            "groundTruthLabel": "exhibit",
+            "observations": 411,
+            "totalVisiblePixels": 490981,
+            "observedMin": {
+                "x": 52.51549530029297,
+                "y": 0.7681896686553955,
+                "z": 5.126091480255127
+            },
+            "observedMax": {
+                "x": 53.29041290283203,
+                "y": 2.4683878421783447,
+                "z": 5.540565490722656
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.23687544465065002,
+            "matched": true
+        },
+        {
+            "instanceId": 310,
+            "semanticClass": "Table",
+            "groundTruthLabel": "table",
+            "observations": 370,
+            "totalVisiblePixels": 382212,
+            "observedMin": {
+                "x": 49.88349914550781,
+                "y": 0.4397803544998169,
+                "z": -0.9236572980880737
+            },
+            "observedMax": {
+                "x": 50.384437561035156,
+                "y": 1.4400899410247803,
+                "z": -0.8351308107376099
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.24045000970363617,
+            "matched": true
+        },
+        {
+            "instanceId": 581,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "sofa",
+            "observations": 236,
+            "totalVisiblePixels": 80819,
+            "observedMin": {
+                "x": 50.25392532348633,
+                "y": 0.5066909193992615,
+                "z": 4.749688625335693
+            },
+            "observedMax": {
+                "x": 50.76130676269531,
+                "y": 1.1071141958236694,
+                "z": 5.233768463134766
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.23882395029067993,
+            "matched": true
+        },
+        {
+            "instanceId": 309,
+            "semanticClass": "Table",
+            "groundTruthLabel": "table",
+            "observations": 424,
+            "totalVisiblePixels": 290412,
+            "observedMin": {
+                "x": 50.447044372558594,
+                "y": 0.43978703022003174,
+                "z": -0.9344852566719055
+            },
+            "observedMax": {
+                "x": 50.947898864746094,
+                "y": 1.440019965171814,
+                "z": -0.835127592086792
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.2452116459608078,
+            "matched": true
+        },
+        {
+            "instanceId": 457,
+            "semanticClass": "Display",
+            "groundTruthLabel": "stand / display",
+            "observations": 497,
+            "totalVisiblePixels": 1202809,
+            "observedMin": {
+                "x": 60.279510498046875,
+                "y": 0.39990273118019104,
+                "z": -9.53894329071045
+            },
+            "observedMax": {
+                "x": 61.699981689453125,
+                "y": 3.9999752044677734,
+                "z": -5.315011024475098
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.27033093571662903,
+            "matched": true
+        },
+        {
+            "instanceId": 228,
+            "semanticClass": "Display",
+            "groundTruthLabel": "stand / display",
+            "observations": 604,
+            "totalVisiblePixels": 733914,
+            "observedMin": {
+                "x": 60.68935775756836,
+                "y": 0.39987635612487793,
+                "z": -5.247410774230957
+            },
+            "observedMax": {
+                "x": 61.69999313354492,
+                "y": 2.9451239109039307,
+                "z": -1.5966413021087646
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.2558101713657379,
+            "matched": true
+        },
+        {
+            "instanceId": 318,
+            "semanticClass": "Exhibit",
+            "groundTruthLabel": "exhibit",
+            "observations": 518,
+            "totalVisiblePixels": 205451,
+            "observedMin": {
+                "x": 54.186283111572266,
+                "y": 0.4894438683986664,
+                "z": -1.5038893222808838
+            },
+            "observedMax": {
+                "x": 57.9276237487793,
+                "y": 0.9596712589263916,
+                "z": -0.9193001985549927
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.232186958193779,
+            "matched": true
+        },
+        {
+            "instanceId": 285,
+            "semanticClass": "Table",
+            "groundTruthLabel": "table",
+            "observations": 508,
+            "totalVisiblePixels": 55615,
+            "observedMin": {
+                "x": 60.03939437866211,
+                "y": 0.4397975206375122,
+                "z": 6.220447540283203
+            },
+            "observedMax": {
+                "x": 60.740394592285156,
+                "y": 1.2399280071258545,
+                "z": 7.221133708953857
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.23823665082454681,
+            "matched": true
+        },
+        {
+            "instanceId": 316,
+            "semanticClass": "Table",
+            "groundTruthLabel": "table",
+            "observations": 241,
+            "totalVisiblePixels": 73203,
+            "observedMin": {
+                "x": 49.47401809692383,
+                "y": 0.4399488568305969,
+                "z": -3.527573347091675
+            },
+            "observedMax": {
+                "x": 50.677188873291016,
+                "y": 0.8900949358940125,
+                "z": -2.7271616458892822
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.25964826345443726,
+            "matched": true
+        },
+        {
+            "instanceId": 229,
+            "semanticClass": "Table",
+            "groundTruthLabel": "table",
+            "observations": 401,
+            "totalVisiblePixels": 624238,
+            "observedMin": {
+                "x": 60.7613410949707,
+                "y": 0.41984516382217407,
+                "z": -5.1454973220825195
+            },
+            "observedMax": {
+                "x": 61.286006927490234,
+                "y": 1.4129705429077148,
+                "z": -3.5802619457244873
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.24476434290409088,
+            "matched": true
+        },
+        {
+            "instanceId": 317,
+            "semanticClass": "Exhibit",
+            "groundTruthLabel": "exhibit",
+            "observations": 373,
+            "totalVisiblePixels": 86724,
+            "observedMin": {
+                "x": 55.57951354980469,
+                "y": 1.3053628206253052,
+                "z": -3.9722321033477783
+            },
+            "observedMax": {
+                "x": 56.58036422729492,
+                "y": 2.905559778213501,
+                "z": -3.9359240531921387
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.2227918952703476,
+            "matched": false
+        },
+        {
+            "instanceId": 327,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 229,
+            "totalVisiblePixels": 5237,
+            "observedMin": {
+                "x": 57.535614013671875,
+                "y": 0.6143356561660767,
+                "z": -3.6293437480926514
+            },
+            "observedMax": {
+                "x": 58.15599822998047,
+                "y": 1.3135706186294556,
+                "z": -3.106644630432129
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.19348065555095673,
+            "matched": false
+        },
+        {
+            "instanceId": 322,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 388,
+            "totalVisiblePixels": 22346,
+            "observedMin": {
+                "x": 54.62480545043945,
+                "y": 0.48978444933891296,
+                "z": -2.963843584060669
+            },
+            "observedMax": {
+                "x": 55.11886978149414,
+                "y": 1.3139183521270752,
+                "z": -2.363508462905884
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.21222911775112152,
+            "matched": false
+        },
+        {
+            "instanceId": 292,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 510,
+            "totalVisiblePixels": 17872,
+            "observedMin": {
+                "x": 59.23273849487305,
+                "y": 0.4401344954967499,
+                "z": 4.635778903961182
+            },
+            "observedMax": {
+                "x": 59.59932327270508,
+                "y": 1.2809364795684814,
+                "z": 5.149957656860352
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.2187076061964035,
+            "matched": false
+        },
+        {
+            "instanceId": 324,
+            "semanticClass": "Table",
+            "groundTruthLabel": "table",
+            "observations": 155,
+            "totalVisiblePixels": 2254,
+            "observedMin": {
+                "x": 56.768585205078125,
+                "y": 0.6253985166549683,
+                "z": -3.7377729415893555
+            },
+            "observedMax": {
+                "x": 57.5493278503418,
+                "y": 1.2895135879516602,
+                "z": -2.952202320098877
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.20118527114391327,
+            "matched": false
+        },
+        {
+            "instanceId": 302,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 199,
+            "totalVisiblePixels": 4542,
+            "observedMin": {
+                "x": 61.634498596191406,
+                "y": 0.8470075130462646,
+                "z": 8.587435722351074
+            },
+            "observedMax": {
+                "x": 61.69993591308594,
+                "y": 1.1582821607589722,
+                "z": 8.953418731689453
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.20474165678024292,
+            "matched": false
+        },
+        {
+            "instanceId": 289,
+            "semanticClass": "Table",
+            "groundTruthLabel": "table",
+            "observations": 79,
+            "totalVisiblePixels": 1125,
+            "observedMin": {
+                "x": 59.588417053222656,
+                "y": 0.4400540888309479,
+                "z": 4.018161773681641
+            },
+            "observedMax": {
+                "x": 60.35765838623047,
+                "y": 1.2397067546844482,
+                "z": 4.769260406494141
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.20305483043193817,
+            "matched": false
+        },
+        {
+            "instanceId": 570,
+            "semanticClass": "Exhibit",
+            "groundTruthLabel": "exhibit",
+            "observations": 5,
+            "totalVisiblePixels": 205,
+            "observedMin": {
+                "x": 52.026031494140625,
+                "y": 1.4136178493499756,
+                "z": 6.041203498840332
+            },
+            "observedMax": {
+                "x": 52.06160354614258,
+                "y": 2.4631662368774414,
+                "z": 6.100194454193115
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.22671550512313843,
+            "matched": false
+        },
+        {
+            "instanceId": 305,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 148,
+            "totalVisiblePixels": 6489,
+            "observedMin": {
+                "x": 60.77656555175781,
+                "y": 0.5402200222015381,
+                "z": 8.721470832824707
+            },
+            "observedMax": {
+                "x": 61.18364334106445,
+                "y": 1.3839393854141235,
+                "z": 9.171609878540039
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.20107898116111755,
+            "matched": false
+        },
+        {
+            "instanceId": 325,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 29,
+            "totalVisiblePixels": 406,
+            "observedMin": {
+                "x": 57.061092376708984,
+                "y": 0.6246469020843506,
+                "z": -2.9645042419433594
+            },
+            "observedMax": {
+                "x": 57.542274475097656,
+                "y": 1.3126883506774902,
+                "z": -2.3695616722106934
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.207889586687088,
+            "matched": false
+        },
+        {
+            "instanceId": 326,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 95,
+            "totalVisiblePixels": 1431,
+            "observedMin": {
+                "x": 57.04514694213867,
+                "y": 0.6157528162002563,
+                "z": -4.317764759063721
+            },
+            "observedMax": {
+                "x": 57.5157585144043,
+                "y": 1.3129072189331055,
+                "z": -3.7164018154144287
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.20023614168167114,
+            "matched": false
+        },
+        {
+            "instanceId": 321,
+            "semanticClass": "Table",
+            "groundTruthLabel": "table",
+            "observations": 251,
+            "totalVisiblePixels": 12107,
+            "observedMin": {
+                "x": 54.55872344970703,
+                "y": 0.4896518886089325,
+                "z": -3.7394700050354004
+            },
+            "observedMax": {
+                "x": 55.345497131347656,
+                "y": 1.28953218460083,
+                "z": -2.952035903930664
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.23980480432510376,
+            "matched": true
+        },
+        {
+            "instanceId": 304,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 70,
+            "totalVisiblePixels": 2512,
+            "observedMin": {
+                "x": 60.99942398071289,
+                "y": 0.5401037335395813,
+                "z": 9.736474990844727
+            },
+            "observedMax": {
+                "x": 61.50285720825195,
+                "y": 1.3807865381240845,
+                "z": 10.202917098999023
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.21230269968509674,
+            "matched": false
+        },
+        {
+            "instanceId": 315,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "sofa",
+            "observations": 206,
+            "totalVisiblePixels": 75002,
+            "observedMin": {
+                "x": 49.67105484008789,
+                "y": 0.43995150923728943,
+                "z": -4.568247318267822
+            },
+            "observedMax": {
+                "x": 50.891658782958984,
+                "y": 1.2429704666137695,
+                "z": -3.6997578144073486
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.22532448172569275,
+            "matched": false
+        },
+        {
+            "instanceId": 323,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 178,
+            "totalVisiblePixels": 18930,
+            "observedMin": {
+                "x": 53.95722198486328,
+                "y": 0.4903677999973297,
+                "z": -3.6862881183624268
+            },
+            "observedMax": {
+                "x": 54.54288864135742,
+                "y": 1.3137552738189697,
+                "z": -3.188121795654297
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.23821979761123657,
+            "matched": true
+        },
+        {
+            "instanceId": 320,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 141,
+            "totalVisiblePixels": 5714,
+            "observedMin": {
+                "x": 54.621395111083984,
+                "y": 0.4899459183216095,
+                "z": -4.447287082672119
+            },
+            "observedMax": {
+                "x": 55.137916564941406,
+                "y": 1.3128639459609985,
+                "z": -3.834132671356201
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.2346133440732956,
+            "matched": true
+        },
+        {
+            "instanceId": 288,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 10,
+            "totalVisiblePixels": 147,
+            "observedMin": {
+                "x": 60.343448638916016,
+                "y": 0.4432770013809204,
+                "z": 4.060859680175781
+            },
+            "observedMax": {
+                "x": 60.78596878051758,
+                "y": 1.2388312816619873,
+                "z": 4.30190372467041
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.20674408972263336,
+            "matched": false
+        },
+        {
+            "instanceId": 234,
+            "semanticClass": "Seating",
+            "groundTruthLabel": "chair",
+            "observations": 38,
+            "totalVisiblePixels": 3883,
+            "observedMin": {
+                "x": 61.45429611206055,
+                "y": 0.419910728931427,
+                "z": -4.0844831466674805
+            },
+            "observedMax": {
+                "x": 61.69916534423828,
+                "y": 1.2416796684265137,
+                "z": -3.731703758239746
+            },
+            "clipEmbedded": true,
+            "queryCosine": 0.22669950127601624,
+            "matched": false
+        }
+    ]
+}
