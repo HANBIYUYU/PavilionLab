@@ -24,7 +24,9 @@ namespace PavilionLab
         private LineRenderer trail;
         private Texture2D pixel;
         private GUIStyle heading, subtitle, small, number, badge;
-        private float nextCapture, travelled;
+        private PavilionSemanticLab semanticLab;
+        private double nextCaptureSimTime;
+        private float travelled;
         private int sequence;
         private Vector3 startPosition;
         private Quaternion startRotation;
@@ -34,6 +36,15 @@ namespace PavilionLab
         public RobotPlatform Robot => robot;
         public RgbdFrame LatestFrame { get; private set; }
         public event Action<RgbdFrame> FrameReady;
+        public event Action RunReset;
+        public Texture2D RgbTexture => sensor?.Rgb;
+        public Texture2D DepthTexture => sensor?.Depth;
+        public Texture2D ClassTexture => sensor?.Classes;
+        public Camera FollowCamera => followCamera;
+        public float Travelled => travelled;
+        public int PoseCount => trajectory.Count;
+        public string Notice => notice;
+        public bool IsEditingText => semanticLab != null && semanticLab.IsEditingText;
 
         [Serializable]
         private struct PoseSample
@@ -68,7 +79,9 @@ namespace PavilionLab
             robot.SetStanding(true);
             var camera = robot.EnsureOnboardCamera();
             camera.enabled = false;
-            camera.cullingMask &= ~(1 << 7);
+            // Layer 7 is the robot/trail and layer 9 is the semantic map overlay;
+            // neither may contaminate the first-person RGB observation.
+            camera.cullingMask &= ~((1 << 7) | (1 << 9));
             var labels = new SemanticIndex(gameObject.scene);
             string smokePath = ArgumentAfter("-pavilionSmoke");
             try { sensor = new RgbdCapture(camera, labels, sensorShader); }
@@ -89,24 +102,34 @@ namespace PavilionLab
             trail.gameObject.layer = 7;
             AddPose(true);
             UpdateFollow();
+            semanticLab = gameObject.AddComponent<PavilionSemanticLab>();
+            semanticLab.Initialize(this, robot);
             if (smokePath != null && sensor != null) StartCoroutine(Smoke(smokePath));
         }
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.R)) ResetRun();
-            if (Input.GetKeyDown(KeyCode.F9) && LatestFrame != null)
+            if (Input.GetKeyDown(KeyCode.R) && !IsEditingText && (semanticLab == null || !semanticLab.AutomationInputLocked)) ResetRun();
+            if (Input.GetKeyDown(KeyCode.F9)) ExportSnapshotFromButton();
+        }
+
+        /// <summary>F9 and the HUD button share this export; the original capture schema is unchanged.</summary>
+        public void ExportSnapshotFromButton()
+        {
+            if (LatestFrame == null)
             {
-                try
-                {
-                    string folder = Path.Combine(Application.persistentDataPath, "Captures", DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
-                    Export(folder);
-                    notice = "Saved capture · " + Path.GetFileName(folder);
-                    Debug.Log("[Pavilion Lab] Capture: " + folder);
-                }
-                catch (IOException error) { notice = error.Message; Debug.LogException(error); }
-                catch (UnauthorizedAccessException error) { notice = error.Message; Debug.LogException(error); }
+                notice = "No sensor frame to export yet";
+                return;
             }
+            try
+            {
+                string folder = Path.Combine(Application.persistentDataPath, "Captures", DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
+                Export(folder);
+                notice = "Saved capture · " + Path.GetFileName(folder);
+                Debug.Log("[Pavilion Lab] Capture: " + folder);
+            }
+            catch (IOException error) { notice = error.Message; Debug.LogException(error); }
+            catch (UnauthorizedAccessException error) { notice = error.Message; Debug.LogException(error); }
         }
 
         private void LateUpdate()
@@ -114,8 +137,10 @@ namespace PavilionLab
             if (!trail) return;
             UpdateFollow();
             AddPose(false);
-            if (sensor == null || Time.unscaledTime < nextCapture) return;
-            nextCapture = Time.unscaledTime + 1f / sensorHz;
+            if (sensor == null || Time.timeAsDouble < nextCaptureSimTime) return;
+            // Schedule in simulation time, not wall time, so x2/x4 speed keeps the
+            // same 5 Hz spatial sampling relative to robot motion.
+            nextCaptureSimTime = Time.timeAsDouble + 1.0 / sensorHz;
             LatestFrame = sensor.Capture(++sequence, robot.transform, robot.Position);
             FrameReady?.Invoke(LatestFrame);
         }
@@ -129,7 +154,8 @@ namespace PavilionLab
             trail.positionCount = 0;
             AddPose(true);
             smoothFollow = false;
-            nextCapture = 0;
+            nextCaptureSimTime = 0;
+            RunReset?.Invoke();
         }
 
         private void AddPose(bool force)
@@ -162,6 +188,11 @@ namespace PavilionLab
         }
 
         private void OnGUI()
+        {
+            if (semanticLab != null) semanticLab.DrawHud();
+        }
+
+        public void DrawManualHud()
         {
             if (Event.current.type != EventType.Repaint) return;
             PrepareStyles();
@@ -311,6 +342,7 @@ namespace PavilionLab
                 csv.AppendLine(FormattableString.Invariant($"{sample.seconds:F5},{point.x:F5},{point.y:F5},{point.z:F5},{rotation.x:F6},{rotation.y:F6},{rotation.z:F6},{rotation.w:F6}"));
             }
             File.WriteAllText(Path.Combine(folder, "trajectory.csv"), csv.ToString());
+            semanticLab?.ExportSemantic(folder);
         }
 
         private static void WriteU16(string path, ushort[] values)

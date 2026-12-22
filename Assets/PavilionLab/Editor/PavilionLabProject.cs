@@ -109,10 +109,21 @@ namespace PavilionLab.Editor
             string output = Environment.GetEnvironmentVariable("PAVILION_BUILD_OUTPUT");
             if (string.IsNullOrWhiteSpace(output)) throw new InvalidOperationException("Set PAVILION_BUILD_OUTPUT to a Windows player output directory.");
             Directory.CreateDirectory(output);
+            // The player can start the optional local model sidecar from StreamingAssets.
+            // Model weights stay in the project's Models folder and are never baked into the player.
+            string serviceSource = Path.Combine(Directory.GetCurrentDirectory(), "Tools", "SemanticService", "serve.py");
+            if (File.Exists(serviceSource))
+            {
+                string streaming = Path.Combine(Application.dataPath, "StreamingAssets", "SemanticService");
+                Directory.CreateDirectory(streaming);
+                File.Copy(serviceSource, Path.Combine(streaming, "serve.py"), true);
+                AssetDatabase.Refresh();
+            }
             var report = BuildPipeline.BuildPlayer(new[] { DemoScene }, Path.Combine(output, "PavilionLab.exe"),
                 BuildTarget.StandaloneWindows64, BuildOptions.CompressWithLz4);
             Debug.Log($"[Pavilion Lab] Windows build {report.summary.result}, {report.summary.totalSize} bytes");
             if (report.summary.result != BuildResult.Succeeded) throw new IOException("Windows player build failed.");
         }
+
     }
 }

@@ -29,3 +29,7 @@ sysinfo.txt
 /Assets/PavilionLab/PavilionDemo.unity
 /Assets/PavilionLab/PavilionDemo.unity.meta
 /ProjectSettings/EditorBuildSettings.asset
+
+/Models/
+/Verification/*
+!/Verification/REPORT.md

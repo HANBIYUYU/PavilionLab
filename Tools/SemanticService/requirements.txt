@@ -1,0 +1,5 @@
+torch>=2.5
+transformers>=4.55
+pillow>=10
+numpy>=1.26
+huggingface_hub>=0.30
