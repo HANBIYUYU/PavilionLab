@@ -8,6 +8,8 @@
 
 | 文件 | 内容 | 原始位置（本地） |
 |---|---|---|
+| [scene_unity_editor_overview.png](scene_unity_editor_overview.png) | Unity 6.6 编辑器中的会展馆场景与 Lite3 基础环境总览（Hierarchy、Inspector、Scene、Game） | 课程报告需求分析配图；Unity 编辑器实拍 |
+| [scene_unity_scene_topdown.png](scene_unity_scene_topdown.png) | Unity Scene 视图下中央主廊与两侧展台的俯视总览 | 课程报告需求分析配图；Unity 编辑器实拍 |
 | [01_map.png](01_map.png) | 斜俯视彩色体素地图、观测物体框、轨迹与地图指标 | `Verification/final/01_map.png` |
 | [03_explore_finished.png](03_explore_finished.png) | 最终一次探索结束：`BLOCKED` 安全停机、点云与右侧日志 | `Verification/final/03_explore_finished.png` |
 | [04_query_chair_zh.png](04_query_chair_zh.png) | 中文“椅子”查询：Top-K 多实例、蓝→黄着色、裁剪证据 | `Verification/final/04_query_chair_zh.png` |
